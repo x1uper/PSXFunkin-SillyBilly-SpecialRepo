@@ -98,3 +98,23 @@ jobs:
         path: |
           funkin.bin
           funkin.cue
+
+    - name: Create Release
+      if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: build-${{ github.run_number }}
+        name: PSXFunkin SillyBilly Build #${{ github.run_number }}
+        body: |
+          Automatic build from GitHub Actions
+          
+          Files included:
+          - `funkin.bin`
+          - `funkin.cue`
+          
+          Commit: ${{ github.sha }}
+        files: |
+          funkin.bin
+          funkin.cue
+        draft: false
+        prerelease: false
