@@ -44,6 +44,7 @@ typedef enum
 	StageId_Fresh,
 	StageId_DadBattle,
 	StageId_Tutorial,
+	StageId_Nocturnal,
 	
 	StageId_Max
 } StageId;
@@ -288,3 +289,6 @@ void Stage_LoadScr(StageId id, StageDiff difficulty, boolean story);
 void Stage_UnloadChart(Chart* chart);
 void Stage_Unload(void);
 void Stage_Tick(void);
+
+//Mod stage backgrounds
+#include "stages/tubbyland.h"
