@@ -374,9 +374,9 @@
   "spooky_dance": false
  },
  "path": [
-  "guardian0.tim",
-  "guardian1.tim",
-  "guardian2.tim"
+  "guard0.tim",
+  "guard1.tim",
+  "guard2.tim"
  ],
  "archive_path": "\\CHAR\\GUARDIAN.ARC;1",
  "health_index": 0,

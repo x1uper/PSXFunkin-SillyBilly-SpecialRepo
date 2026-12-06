@@ -103,21 +103,22 @@ jobs:
           funkin.cue
 
     - name: Create Release
-      if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+      if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/nocturnal-protocol'))
       uses: softprops/action-gh-release@v2
       with:
-        tag_name: build-${{ github.run_number }}
-        name: PSXFunkin SillyBilly Build #${{ github.run_number }}
+        tag_name: nocturnal-${{ github.run_number }}
+        name: Nocturnal Protocol #${{ github.run_number }}
         body: |
-          Automatic build from GitHub Actions
-          
-          Files included:
+          ISO compilada desde `nocturnal-protocol`.
+
+          Archivos:
           - `funkin.bin`
           - `funkin.cue`
-          
+
           Commit: ${{ github.sha }}
         files: |
           funkin.bin
           funkin.cue
         draft: false
         prerelease: false
+        make_latest: true
