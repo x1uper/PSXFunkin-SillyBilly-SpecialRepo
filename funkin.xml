@@ -49,6 +49,16 @@
 				<file name = "1.1n.cht" type = "data" source = "iso/data/songs/silly-billy/silly-billy.cht"/>
 				<file name = "1.1h.cht" type = "data" source = "iso/data/songs/silly-billy/silly-billy.cht"/>
 			</dir>
+
+			<!-- Week2 assets (Nocturnal Protocol) -->
+			<dir name = "week2">
+				<file name = "back.arc" type = "data" source = "iso/images/stages/tubbyland/back.arc"/>
+				
+				<file name = "2.1e.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
+				<file name = "2.1n.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
+				<file name = "2.1h.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
+			</dir>
+
 			<!-- Character assets -->
 			<dir name = "char">
 				<!-- Boyfriend assets -->
@@ -64,6 +74,14 @@
 				<file name = "gf.chr" type = "data" source = "iso/data/characters/gf.chr"/>
 				<file name = "gf.arc" type = "data" source = "iso/images/characters/gf/main.arc"/>
 				<file name = "speaker.tim" type = "data" source = "iso/images/characters/speaker.tim"/>
+
+				<!-- Tinky assets -->
+				<file name = "tinky.chr" type = "data" source = "iso/data/characters/tinky.chr"/>
+				<file name = "tinky.arc" type = "data" source = "iso/images/characters/tinky/main.arc"/>
+
+				<!-- Guardian assets -->
+				<file name = "guardian.chr" type = "data" source = "iso/data/characters/guardian.chr"/>
+				<file name = "guardian.arc" type = "data" source = "iso/images/characters/guardian/main.arc"/>
 			</dir>
 
 			<!-- Sounds effects -->
@@ -91,6 +109,7 @@
 			<dir name = "songs">
 				<file name = "menu.mus" type = "xa" source = "iso/songs/menu.mus"/>
 				<file name = "week1a.mus" type = "xa" source = "iso/songs/week1a.mus"/>
+				<file name = "week2a.mus" type = "xa" source = "iso/songs/week2a.mus"/>
 			</dir>
 			
 			<!-- Dummy sectors -->
