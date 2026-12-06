@@ -103,11 +103,12 @@ jobs:
           funkin.cue
 
     - name: Create Release
-      if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/nocturnal-protocol'))
+      if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/nocturnal-protocol') && !contains(github.event.head_commit.message, 'skip-release'))
       uses: softprops/action-gh-release@v2
       with:
         tag_name: nocturnal-${{ github.run_number }}
-        name: Nocturnal Protocol #${{ github.run_number }}
+        target_commitish: ${{ github.sha }}
+        name: "Nocturnal Protocol #${{ github.run_number }}"
         body: |
           ISO compilada desde `nocturnal-protocol`.
 
