@@ -1,0 +1,22 @@
+name: Apply Nocturnal Protocol port
+on:
+  push:
+    branches: [psxnocturnal-protocol]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and apply
+        run: |
+          if [ ! -f nocturnal_protocol_port.zip ]; then echo "nada que aplicar"; exit 0; fi
+          unzip -o nocturnal_protocol_port.zip
+          python3 apply_port.py
+          rm nocturnal_protocol_port.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Apply Nocturnal Protocol port"
+          git push
