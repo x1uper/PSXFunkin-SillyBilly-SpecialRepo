@@ -58,3 +58,18 @@
 		
 		StageId_Tutorial, 0
 	},
+	{ //StageId_Nocturnal
+		//Characters
+		{"\\CHAR\\GUARDIAN.CHR;1", FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\CHAR\\TINKY.CHR;1",    FIXED_DEC(-105,1), FIXED_DEC(100,1)},
+		{NULL,                        FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
+		
+		//Stage background
+		Back_Tubbyland_New,
+		
+		//Song info
+		2, 1,
+		XA_Nocturnal, 0,
+		
+		StageId_Nocturnal, 0
+	},

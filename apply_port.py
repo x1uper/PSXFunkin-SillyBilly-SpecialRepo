@@ -69,7 +69,14 @@ def f(s):
     s=s.replace('\nclean:',
       '\n# Tubbyland (Nocturnal Protocol)\niso/images/stages/tubbyland/back.arc: iso/images/stages/tubbyland/back0.tim\n\n'
       '# Tinky\niso/images/characters/tinky/main.arc: iso/images/characters/tinky/tinky0.tim iso/images/characters/tinky/tinky1.tim iso/images/characters/tinky/tinky2.tim\n\n'
-      '# Guardian\niso/images/characters/guardian/main.arc: iso/images/characters/guardian/guardian0.tim iso/images/characters/guardian/guardian1.tim iso/images/characters/guardian/guardian2.tim\n\nclean:',1)
+      '# Guardian (nombres <= 12 chars: el arc de PSX trunca si no)\n'
+      'iso/images/characters/guardian/main.arc: iso/images/characters/guardian/guard0.tim iso/images/characters/guardian/guard1.tim iso/images/characters/guardian/guard2.tim\n\n'
+      'iso/images/characters/guardian/guard0.tim: iso/images/characters/guardian/guardian0.png\n'
+      '\ttools/funkintimpak/funkintimpak $@ $<\n\n'
+      'iso/images/characters/guardian/guard1.tim: iso/images/characters/guardian/guardian1.png\n'
+      '\ttools/funkintimpak/funkintimpak $@ $<\n\n'
+      'iso/images/characters/guardian/guard2.tim: iso/images/characters/guardian/guardian2.png\n'
+      '\ttools/funkintimpak/funkintimpak $@ $<\n\nclean:',1)
     return s
 edit('Makefile.tim', f, 'tubbyland')
 
