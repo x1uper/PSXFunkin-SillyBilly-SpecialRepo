@@ -1,0 +1,1 @@
+Coloca aqui Inst.ogg y Voices.ogg de amarre (se convierten a XA con make).

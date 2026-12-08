@@ -1,110 +1,153 @@
 #!/usr/bin/env python3
-"""Aplica el port de Nocturnal Protocol (Alt Remix) sobre PSXFunkin-SillyBilly-SpecialRepo.
+"""Aplica el port FTBB (BFBB vs Cocoro: Amarre / Palmas / Celoso) sobre PSXFunkin.
 Uso (desde la raiz del repo):  python3 apply_port.py
-Es idempotente: si ya se aplico, no duplica nada."""
-import re, sys, os
+Es idempotente: si ya se aplico, no duplica nada. Respeta CRLF/LF de cada archivo."""
+import re, sys, os, struct, shutil, subprocess
 
-def rd(p): return open(p,encoding='utf-8',newline='').read()
-def wr(p,s): open(p,'w',encoding='utf-8',newline='').write(s)
+SONGS = [  # (id, nombre en pantalla, carpeta, week_song, archivo XA, icono freeplay, color)
+    ('Amarre', 'AMARRE', 'amarre', 1, 'Week3A', 10, '0xFFD6200F'),
+    ('Palmas', 'PALMAS', 'palmas', 2, 'Week3B', 10, '0xFFD6200F'),
+    ('Celoso', 'CELOSO', 'celoso', 3, 'Week3C', 10, '0xFFD6200F'),
+]
+WEEK = 3
+DEFAULT_CS = 18000  # centisegundos, solo si no se encuentra el .ogg
+
+def rd(p): return open(p, encoding='utf-8', newline='').read()
+def wr(p, s): open(p, 'w', encoding='utf-8', newline='').write(s)
+def eol_of(s): return '\r\n' if '\r\n' in s else '\n'
+def fx(text, eol): return text.replace('\r\n', '\n').replace('\n', eol)
+
 def edit(path, fn, marker):
-    s=rd(path)
-    if marker in s: print('ya aplicado:',path); return
-    n=fn(s)
-    if n==s: sys.exit('ERROR: no encontre el ancla en '+path)
-    wr(path,n); print('editado:',path)
+    if not os.path.exists(path):
+        sys.exit('ERROR: no existe %s (ejecuta esto desde la raiz del repo)' % path)
+    s = rd(path)
+    if marker in s:
+        print('ya aplicado:', path); return
+    n = fn(s, eol_of(s))
+    if n == s:
+        sys.exit('ERROR: no encontre el ancla en ' + path)
+    wr(path, n); print('editado:', path)
+
+def ogg_centis(path):
+    """Duracion de un .ogg en centisegundos (ffprobe si existe; si no, lee el ultimo granulepos)."""
+    try:
+        if shutil.which('ffprobe'):
+            out = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                           '-of', 'default=nw=1:nk=1', path]).decode().strip()
+            return int(float(out) * 100)
+        d = open(path, 'rb').read()
+        i = d.find(b'\x01vorbis'); rate = struct.unpack('<I', d[i + 12:i + 16])[0]
+        j = d.rfind(b'OggS'); gp = struct.unpack('<q', d[j + 6:j + 14])[0]
+        return int(gp * 100 / rate)
+    except Exception:
+        return None
+
+lengths = {}
+for sid, name, folder, ws, xa, icon, col in SONGS:
+    p = 'iso/songs/%s/Inst.ogg' % folder
+    c = ogg_centis(p) if os.path.exists(p) else None
+    if c is None:
+        print('AVISO: falta %s -> uso duracion provisional (%d cs). Corrige XA_LENGTH en src/psx/audio_def.h.' % (p, DEFAULT_CS))
+        c = DEFAULT_CS
+    lengths[sid] = c
+    if not os.path.exists('iso/songs/%s/Voices.ogg' % folder):
+        print('AVISO: falta iso/songs/%s/Voices.ogg (el build de audio fallara hasta que lo agregues)' % folder)
 
 # 1) stage.h
-def f(s):
-    s=re.sub(r'(StageId_Tutorial,)(\s*)(StageId_Max)', r'\1\n\tStageId_Nocturnal,\2\3', s, count=1)
-    return s.rstrip('\n')+'\n\n//Mod stage backgrounds\n#include "stages/tubbyland.h"\n'
-edit('src/psx/stage.h', f, 'StageId_Nocturnal')
+def f(s, e):
+    s = re.sub(r'(?m)^([ \t]*)StageId_Max\b',
+               lambda m: fx(''.join('%sStageId_%s,\n' % (m.group(1), x[0]) for x in SONGS) + m.group(1) + 'StageId_Max', e), s, count=1)
+    return s.rstrip('\r\n') + e + '#include "stages/ftbb.h"' + e
+edit('src/psx/stage.h', f, 'StageId_Amarre')
 
 # 2) stagedef_disc1.h
-entry='''
-	{ //StageId_Nocturnal
+def f(s, e):
+    out = ''
+    for sid, name, folder, ws, xa, icon, col in SONGS:
+        out += '''	{ //StageId_%(sid)s
 		//Characters
-		{"\\\\CHAR\\\\GUARDIAN.CHR;1", FIXED_DEC(75,1),   FIXED_DEC(100,1)},
-		{"\\\\CHAR\\\\TINKY.CHR;1",    FIXED_DEC(-105,1), FIXED_DEC(100,1)},
-		{NULL,                        FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
+		{"\\\\CHAR\\\\BFBB.CHR;1",   FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\\\CHAR\\\\COCORO.CHR;1", FIXED_DEC(-105,1), FIXED_DEC(100,1)},
+		{NULL,                      FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
 		
 		//Stage background
-		Back_Tubbyland_New,
+		Back_Ftbb_New,
 		
 		//Song info
-		2, 1,
-		XA_Nocturnal, 0,
+		%(w)d, %(ws)d,
+		XA_%(sid)s, 0,
 		
-		StageId_Nocturnal, 0
+		StageId_%(sid)s, 0
 	},
-'''
-edit('src/psx/stagedef_disc1.h', lambda s: s.rstrip('\n')+'\n'+entry, 'StageId_Nocturnal')
+''' % dict(sid=sid, w=WEEK, ws=ws)
+    return s.rstrip('\r\n') + e + fx(out, e)
+edit('src/psx/stagedef_disc1.h', f, 'StageId_Amarre')
 
-# 3) audio.h
-def f(s):
-    s=s.replace('XA_Week1B, //WEEK1B.XA','XA_Week2A, //WEEK2A.XA')
-    s=re.sub(r'(XA_Tutorial,)', r'\1\n  //WEEK2A.XA\n  XA_Nocturnal,', s, count=1)
+# 3) audio.h  (un .MUS por cancion: el motor no guarda offsets dentro del archivo)
+def f(s, e):
+    s = re.sub(r'([ \t]*)(XA_Week2A,[^\r\n]*\r?\n)',
+               lambda m: m.group(0) + fx(''.join('%sXA_%s, //%s.XA\n' % (m.group(1), x[4], x[4].upper()) for x in SONGS), e), s, count=1)
+    s = re.sub(r'([ \t]*)(XA_Nocturnal,[^\r\n]*\r?\n)',
+               lambda m: m.group(0) + fx(''.join('%s//%s.XA\n%sXA_%s,\n' % (m.group(1), x[4].upper(), m.group(1), x[0]) for x in SONGS), e), s, count=1)
     return s
-edit('src/psx/audio.h', f, 'XA_Nocturnal')
+edit('src/psx/audio.h', f, 'XA_Amarre')
 
 # 4) audio_def.h
-def f(s):
-    s=re.sub(r'(\{XA_Week1A, XA_LENGTH\(37400\)\},[^\n]*\n)',
-      r'\1\t//Placeholders for the unused vanilla ids (keeps the table in sync with XA_Track)\n'
-      r'\t{XA_Week1A, XA_LENGTH(37400)}, //XA_Fresh\n\t{XA_Week1A, XA_LENGTH(37400)}, //XA_Dadbattle\n\t{XA_Week1A, XA_LENGTH(37400)}, //XA_Tutorial\n'
-      r'\t//WEEK2A.XA\n\t{XA_Week2A, XA_LENGTH(22230)}, //XA_Nocturnal\n', s, count=1)
-    s=re.sub(r'(\t"\\\\SONGS\\\\WEEK1A\.MUS;1",[^\n]*\n)', lambda m: m.group(1)+'\t"\\\\SONGS\\\\WEEK2A.MUS;1", //XA_Week2A\n', s, count=1)
+def f(s, e):
+    s = re.sub(r'([ \t]*)(\{XA_Week2A,[^\r\n]*XA_Nocturnal[^\r\n]*\r?\n)',
+               lambda m: m.group(0) + fx(''.join('%s//%s.XA\n%s{XA_%s, XA_LENGTH(%d)}, //XA_%s\n' %
+                         (m.group(1), x[4].upper(), m.group(1), x[4], lengths[x[0]], x[0]) for x in SONGS), e), s, count=1)
+    s = re.sub(r'([ \t]*)("\\\\SONGS\\\\WEEK2A\.MUS;1",[^\r\n]*\r?\n)',
+               lambda m: m.group(0) + fx(''.join('%s"\\\\SONGS\\\\%s.MUS;1", //XA_%s\n' % (m.group(1), x[4].upper(), x[4]) for x in SONGS), e), s, count=1)
     return s
-edit('src/psx/audio_def.h', f, 'XA_Nocturnal')
+edit('src/psx/audio_def.h', f, 'XA_Amarre')
 
 # 5) menu.c (Freeplay)
-def f(s):
-    return re.sub(r'(\{StageId_DadBattle, 0xFF9271FD, "DADBATTLE", 1\},\n)',
-      r'\1\t\t\t\t{StageId_Nocturnal, 0xFF946ECB, "NOCTURNAL PROTOCOL", 1},\n', s, count=1)
-edit('src/menu/menu.c', f, 'StageId_Nocturnal')
+def f(s, e):
+    def add(m):
+        ind = '\t\t\t\t'
+        return m.group(0) + fx(''.join('%s{StageId_%s, %s, "%s", %d},\n' % (ind, x[0], x[6], x[1], x[5]) for x in SONGS), e)
+    return re.sub(r'[ \t]*\{StageId_(?:Nocturnal|DadBattle),[^\r\n]*\r?\n', add, s, count=1) if 'StageId_Nocturnal' not in s else \
+           re.sub(r'[ \t]*\{StageId_Nocturnal,[^\r\n]*\r?\n', add, s, count=1)
+edit('src/menu/menu.c', f, 'StageId_Amarre')
 
 # 6) Makefile.tim
-def f(s):
-    s=s.replace('\tiso/images/stages/week1/back.arc \\\n',
-      '\tiso/images/stages/week1/back.arc \\\n\tiso/images/stages/tubbyland/back.arc \\\n\tiso/images/characters/tinky/main.arc \\\n\tiso/images/characters/guardian/main.arc \\\n',1)
-    s=s.replace('\nclean:',
-      '\n# Tubbyland (Nocturnal Protocol)\niso/images/stages/tubbyland/back.arc: iso/images/stages/tubbyland/back0.tim\n\n'
-      '# Tinky\niso/images/characters/tinky/main.arc: iso/images/characters/tinky/tinky0.tim iso/images/characters/tinky/tinky1.tim iso/images/characters/tinky/tinky2.tim\n\n'
-      '# Guardian (nombres <= 12 chars: el arc de PSX trunca si no)\n'
-      'iso/images/characters/guardian/main.arc: iso/images/characters/guardian/guard0.tim iso/images/characters/guardian/guard1.tim iso/images/characters/guardian/guard2.tim\n\n'
-      'iso/images/characters/guardian/guard0.tim: iso/images/characters/guardian/guardian0.png\n'
-      '\ttools/funkintimpak/funkintimpak $@ $<\n\n'
-      'iso/images/characters/guardian/guard1.tim: iso/images/characters/guardian/guardian1.png\n'
-      '\ttools/funkintimpak/funkintimpak $@ $<\n\n'
-      'iso/images/characters/guardian/guard2.tim: iso/images/characters/guardian/guardian2.png\n'
-      '\ttools/funkintimpak/funkintimpak $@ $<\n\nclean:',1)
-    return s
-edit('Makefile.tim', f, 'tubbyland')
+def f(s, e):
+    s = re.sub(r'(\tiso/images/characters/guardian/main\.arc \\\r?\n|\tiso/images/stages/week1/back\.arc \\\r?\n)',
+               lambda m: m.group(0) + fx('\tiso/images/stages/ftbb/back.arc \\\n\tiso/images/characters/bfbb/main.arc \\\n\tiso/images/characters/cocoro/main.arc \\\n', e), s, count=1)
+    rules = ('# FTBB\n'
+             'iso/images/stages/ftbb/back.arc: iso/images/stages/ftbb/back0.tim\n\n'
+             '# BFBB\n'
+             'iso/images/characters/bfbb/main.arc: iso/images/characters/bfbb/bfbb0.tim iso/images/characters/bfbb/bfbb1.tim iso/images/characters/bfbb/bfbb2.tim\n\n'
+             '# Cocoro\n'
+             'iso/images/characters/cocoro/main.arc: iso/images/characters/cocoro/cocoro0.tim iso/images/characters/cocoro/cocoro1.tim iso/images/characters/cocoro/cocoro2.tim\n\n')
+    return re.sub(r'(\r?\n)(clean:)', lambda m: m.group(1) + fx(rules, e) + m.group(2), s, count=1)
+edit('Makefile.tim', f, 'bfbb/main.arc')
 
 # 7) funkin.xml
-def f(s):
-    week2='''			<!-- Week2 assets (Nocturnal Protocol) -->
-			<dir name = "week2">
-				<file name = "back.arc" type = "data" source = "iso/images/stages/tubbyland/back.arc"/>
-				
-				<file name = "2.1e.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
-				<file name = "2.1n.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
-				<file name = "2.1h.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
-			</dir>
-'''
-    chars='''
-				<!-- Tinky assets -->
-				<file name = "tinky.chr" type = "data" source = "iso/data/characters/tinky.chr"/>
-				<file name = "tinky.arc" type = "data" source = "iso/images/characters/tinky/main.arc"/>
-
-				<!-- Guardian assets -->
-				<file name = "guardian.chr" type = "data" source = "iso/data/characters/guardian.chr"/>
-				<file name = "guardian.arc" type = "data" source = "iso/images/characters/guardian/main.arc"/>
-'''
-    s=s.replace('\t\t\t<!-- Character assets -->', week2+'\t\t\t<!-- Character assets -->',1)
-    s=s.replace('<file name = "speaker.tim" type = "data" source = "iso/images/characters/speaker.tim"/>\n',
-                '<file name = "speaker.tim" type = "data" source = "iso/images/characters/speaker.tim"/>\n'+chars,1)
-    s=s.replace('<file name = "week1a.mus" type = "xa" source = "iso/songs/week1a.mus"/>\n',
-                '<file name = "week1a.mus" type = "xa" source = "iso/songs/week1a.mus"/>\n\t\t\t\t<file name = "week2a.mus" type = "xa" source = "iso/songs/week2a.mus"/>\n',1)
+def f(s, e):
+    week = '\t\t\t<!-- Week3 assets (FTBB) -->\n\t\t\t<dir name = "week3">\n\t\t\t\t<file name = "back.arc" type = "data" source = "iso/images/stages/ftbb/back.arc"/>\n'
+    for sid, name, folder, ws, xa, icon, col in SONGS:
+        week += '\t\t\t\t\n'
+        for d in 'enh':
+            week += '\t\t\t\t<file name = "%d.%d%s.cht" type = "data" source = "iso/data/songs/%s/%s.cht"/>\n' % (WEEK, ws, d, folder, folder)
+    week += '\t\t\t</dir>\n\n'
+    chars = ('\n\t\t\t\t<!-- BFBB assets -->\n'
+             '\t\t\t\t<file name = "bfbb.chr" type = "data" source = "iso/data/characters/bfbb.chr"/>\n'
+             '\t\t\t\t<file name = "bfbb.arc" type = "data" source = "iso/images/characters/bfbb/main.arc"/>\n\n'
+             '\t\t\t\t<!-- Cocoro assets -->\n'
+             '\t\t\t\t<file name = "cocoro.chr" type = "data" source = "iso/data/characters/cocoro.chr"/>\n'
+             '\t\t\t\t<file name = "cocoro.arc" type = "data" source = "iso/images/characters/cocoro/main.arc"/>\n')
+    mus = ''.join('\t\t\t\t<file name = "%s.mus" type = "xa" source = "iso/songs/%s.mus"/>\n' % (x[4].lower(), x[4].lower()) for x in SONGS)
+    s = re.sub(r'([ \t]*<!-- Character assets -->)', lambda m: fx(week, e) + m.group(1), s, count=1)
+    # insertar los personajes al final del bloque de personajes (antes de </dir> del dir "char")
+    s = re.sub(r'(<dir name = "char">.*?)(\r?\n[ \t]*</dir>)', lambda m: m.group(1) + fx(chars.rstrip('\n'), e) + m.group(2), s, count=1, flags=re.S)
+    s = re.sub(r'([ \t]*<file name = "(?:week2a|week1a)\.mus"[^\r\n]*\r?\n)(?![ \t]*<file name = "week2a)',
+               lambda m: m.group(1) + fx(mus, e), s, count=1) if 'week2a.mus' not in s else \
+        re.sub(r'([ \t]*<file name = "week2a\.mus"[^\r\n]*\r?\n)', lambda m: m.group(1) + fx(mus, e), s, count=1)
     return s
-edit('funkin.xml', f, 'week2a.mus')
-print('\nListo. Ahora compila: make (ver COMPILE.md).')
+edit('funkin.xml', f, 'week3a.mus')
+
+print('\nListo. Ahora:')
+print('  1) copia tus Inst.ogg / Voices.ogg a iso/songs/{amarre,palmas,celoso}/ (si aun no estan)')
+print('  2) compila: make (ver COMPILE.md)')
