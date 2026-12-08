@@ -364,8 +364,8 @@ static void Stage_SustainCheck(PlayerState *this, u8 type)
 }
 
 //Health drain (opponent notes chip away the player's health, but never kill)
-#define DRAIN_NOTE     120  //Per opponent note
-#define DRAIN_SUSTAIN   40  //Per opponent sustain piece
+#define DRAIN_NOTE     230  //Per opponent note
+#define DRAIN_SUSTAIN   210  //Per opponent sustain piece
 #define DRAIN_MIN     1000  //Drain never takes health below this
 
 static void Stage_DrainHealth(PlayerState *this, const Note *note)
