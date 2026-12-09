@@ -1,0 +1,7 @@
+Actualizacion de sprites de BFBB y Cocoro (para subir a GitHub tal cual).
+Copia/sube estas 3 cosas al repo, respetando las rutas (si preguntan, reemplaza):
+  Makefile.tim
+  iso/images/characters/bfbb/      (10 archivos)  <- esta carpeta se habia borrado
+  iso/images/characters/cocoro/    (8 archivos: reemplaza cocoro0-2 y agrega cocoro3)
+  iso/data/characters/bfbb.json y cocoro.json
+Despues compila con make como siempre (genera los .tim, .arc y .chr).
