@@ -1,0 +1,2 @@
+Reemplaza estos 2 archivos en iso/data/characters/ (bfbb.chr y cocoro.chr).
+Los .chr viejos describian los sprites anteriores (17 frames, 3 hojas) y por eso se veian rotos.
