@@ -295,7 +295,7 @@ Character *CharacterData_New(Character* character, const char* chr_path, fixed_t
 	char* paths = (char*)(chr_byte + sizeof(CharFile) + sizeof(CharFileHeader));
 
 	IO_Data *arc_ptr = this->arc_ptr;
-	for (; *paths != NULL; paths += 12)
+	for (u32 i = 0; i < character->file_header->texture_paths_size; i++, paths += 12)
 		*arc_ptr++ = Archive_Find(this->arc_main, paths);
 	
 	//Initialize render state

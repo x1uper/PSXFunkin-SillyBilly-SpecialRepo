@@ -204,7 +204,7 @@ int main(int argc, char *argv[])
     }
 
     //Write header
-   	header.frames_address = sizeof(CharFileHeader) + sizeof(CharFile) + paths.size() * 12;
+   	header.frames_address = sizeof(CharFileHeader) + sizeof(CharFile) + paths.size() * 12 + 12;
     header.animations_address = header.frames_address + frames.size() * sizeof(CharFrame);
     header.texture_paths_size = paths.size();
 
@@ -213,6 +213,11 @@ int main(int argc, char *argv[])
 
 	for (auto& i : paths)
 		out.write(i.c_str(), 12);
+
+	//Terminator. The engine used to scan paths until a 0 byte, and the
+	//first frame of a character on texture 1+ starts with a non-zero byte.
+	char path_end[12] = {0};
+	out.write(path_end, 12);
 
 	for (auto& i : frames)
 	{
