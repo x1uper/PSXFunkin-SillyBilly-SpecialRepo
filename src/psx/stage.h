@@ -46,6 +46,9 @@ typedef enum
 	StageId_Tutorial,
 	StageId_Nocturnal,
 	
+	StageId_Amarre,
+	StageId_Palmas,
+	StageId_Celoso,
 	StageId_Max
 } StageId;
 
@@ -292,3 +295,4 @@ void Stage_Tick(void);
 
 //Mod stage backgrounds
 #include "stages/tubbyland.h"
+#include "stages/ftbb.h"

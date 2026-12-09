@@ -12,6 +12,9 @@ all: \
 	iso/images/characters/gf/main.arc \
 	iso/images/characters/speaker.tim \
 	iso/images/stages/week1/back.arc \
+	iso/images/stages/ftbb/back.arc \
+	iso/images/characters/bfbb/main.arc \
+	iso/images/characters/cocoro/main.arc \
 	iso/images/stages/tubbyland/back.arc \
 	iso/images/characters/tinky/main.arc \
 	iso/images/characters/guardian/main.arc \
@@ -55,6 +58,15 @@ iso/images/characters/guardian/guard1.tim: iso/images/characters/guardian/guardi
 
 iso/images/characters/guardian/guard2.tim: iso/images/characters/guardian/guardian2.png
 	tools/funkintimpak/funkintimpak $@ $<
+
+# FTBB
+iso/images/stages/ftbb/back.arc: iso/images/stages/ftbb/back0.tim
+
+# BFBB
+iso/images/characters/bfbb/main.arc: iso/images/characters/bfbb/bfbb0.tim iso/images/characters/bfbb/bfbb1.tim iso/images/characters/bfbb/bfbb2.tim
+
+# Cocoro
+iso/images/characters/cocoro/main.arc: iso/images/characters/cocoro/cocoro0.tim iso/images/characters/cocoro/cocoro1.tim iso/images/characters/cocoro/cocoro2.tim
 
 clean:
 	echo "Cleaning .arc and .tim files:"

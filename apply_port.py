@@ -44,14 +44,13 @@ def ogg_centis(path):
 
 lengths = {}
 for sid, name, folder, ws, xa, icon, col in SONGS:
-    p = 'iso/songs/%s/Inst.ogg' % folder
+    p = 'iso/songs/%s/song.ogg' % folder
     c = ogg_centis(p) if os.path.exists(p) else None
     if c is None:
         print('AVISO: falta %s -> uso duracion provisional (%d cs). Corrige XA_LENGTH en src/psx/audio_def.h.' % (p, DEFAULT_CS))
         c = DEFAULT_CS
     lengths[sid] = c
-    if not os.path.exists('iso/songs/%s/Voices.ogg' % folder):
-        print('AVISO: falta iso/songs/%s/Voices.ogg (el build de audio fallara hasta que lo agregues)' % folder)
+NEXT = {'Amarre': ('Palmas', '0'), 'Palmas': ('Celoso', '0'), 'Celoso': ('Celoso', '0')}
 
 # 1) stage.h
 def f(s, e):
@@ -77,9 +76,9 @@ def f(s, e):
 		%(w)d, %(ws)d,
 		XA_%(sid)s, 0,
 		
-		StageId_%(sid)s, 0
+		StageId_%(nxt)s, %(flag)s
 	},
-''' % dict(sid=sid, w=WEEK, ws=ws)
+''' % dict(sid=sid, w=WEEK, ws=ws, nxt=NEXT[sid][0], flag=NEXT[sid][1])
     return s.rstrip('\r\n') + e + fx(out, e)
 edit('src/psx/stagedef_disc1.h', f, 'StageId_Amarre')
 
@@ -110,6 +109,13 @@ def f(s, e):
     return re.sub(r'[ \t]*\{StageId_(?:Nocturnal|DadBattle),[^\r\n]*\r?\n', add, s, count=1) if 'StageId_Nocturnal' not in s else \
            re.sub(r'[ \t]*\{StageId_Nocturnal,[^\r\n]*\r?\n', add, s, count=1)
 edit('src/menu/menu.c', f, 'StageId_Amarre')
+
+# 5b) menu.c (Story Mode, semana 3)
+def f(s, e):
+    row = '\t\t\t\t{"3", StageId_Amarre, "FEAT BAD BUNNY", {"AMARRE", "PALMAS", "CELOSO"}},\n'
+    return re.sub(r'([ \t]*\{"1", StageId_Bopeebo,[^\r\n]*\r?\n)',
+                  lambda m: m.group(1) + fx(row, e), s, count=1)
+edit('src/menu/menu.c', f, 'FEAT BAD BUNNY')
 
 # 6) Makefile.tim
 def f(s, e):
@@ -148,6 +154,6 @@ def f(s, e):
     return s
 edit('funkin.xml', f, 'week3a.mus')
 
-print('\nListo. Ahora:')
-print('  1) copia tus Inst.ogg / Voices.ogg a iso/songs/{amarre,palmas,celoso}/ (si aun no estan)')
-print('  2) compila: make (ver COMPILE.md)')
+print('\nListo. Canciones mezcladas en iso/songs/{amarre,palmas,celoso}/song.ogg')
+print('Freeplay: AMARRE, PALMAS, CELOSO. Story: semana 3 FEAT BAD BUNNY.')
+print('Compila: make (ver COMPILE.md)')

@@ -1,1 +1,1 @@
-Coloca aqui Inst.ogg y Voices.ogg de palmas (se convierten a XA con make).
+Audio mezclado: song.ogg (no Inst.ogg ni Voices.ogg).
