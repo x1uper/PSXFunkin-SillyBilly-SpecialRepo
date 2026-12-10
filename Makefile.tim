@@ -12,12 +12,15 @@ all: \
 	iso/images/characters/gf/main.arc \
 	iso/images/characters/speaker.tim \
 	iso/images/stages/week1/back.arc \
-	iso/images/stages/ftbb/back.arc \
-	iso/images/characters/bfbb/main.arc \
-	iso/images/characters/cocoro/main.arc \
 	iso/images/stages/tubbyland/back.arc \
 	iso/images/characters/tinky/main.arc \
 	iso/images/characters/guardian/main.arc \
+	iso/images/stages/ftbb/back.arc \
+	iso/images/characters/cocoro/main.arc \
+	iso/images/characters/bfbb/main.arc \
+	iso/images/stages/vecindad/back.arc \
+	iso/images/characters/chavo/main.arc \
+	iso/images/characters/luigi/main.arc \
 
 
 iso/%.tim: iso/%.png
@@ -59,14 +62,17 @@ iso/images/characters/guardian/guard1.tim: iso/images/characters/guardian/guardi
 iso/images/characters/guardian/guard2.tim: iso/images/characters/guardian/guardian2.png
 	tools/funkintimpak/funkintimpak $@ $<
 
-# FTBB
+# FTBB (Bad Bunny week)
 iso/images/stages/ftbb/back.arc: iso/images/stages/ftbb/back0.tim
+iso/images/characters/cocoro/main.arc: iso/images/characters/cocoro/cocoro0.tim iso/images/characters/cocoro/cocoro1.tim iso/images/characters/cocoro/cocoro2.tim
+iso/images/characters/bfbb/main.arc: iso/images/characters/bfbb/bfbb0.tim iso/images/characters/bfbb/bfbb1.tim iso/images/characters/bfbb/bfbb2.tim
 
-# BFBB
-iso/images/characters/bfbb/main.arc: iso/images/characters/bfbb/bfbb0.tim iso/images/characters/bfbb/bfbb1.tim iso/images/characters/bfbb/bfbb2.tim iso/images/characters/bfbb/bfbb3.tim iso/images/characters/bfbb/bfbb4.tim
 
-# Cocoro
-iso/images/characters/cocoro/main.arc: iso/images/characters/cocoro/cocoro0.tim iso/images/characters/cocoro/cocoro1.tim iso/images/characters/cocoro/cocoro2.tim iso/images/characters/cocoro/cocoro3.tim
+# El Chavo del 8 (Su Vecindad)
+iso/images/stages/vecindad/back.arc: iso/images/stages/vecindad/back0.tim iso/images/stages/vecindad/back1.tim
+iso/images/characters/chavo/main.arc: iso/images/characters/chavo/chavo0.tim iso/images/characters/chavo/chavo1.tim iso/images/characters/chavo/chavo2.tim
+iso/images/characters/luigi/main.arc: iso/images/characters/luigi/luigi0.tim iso/images/characters/luigi/luigi1.tim
+
 
 clean:
 	echo "Cleaning .arc and .tim files:"

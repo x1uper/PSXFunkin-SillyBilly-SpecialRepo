@@ -19,6 +19,7 @@ typedef enum
   XA_Week3A, //WEEK3A.XA
   XA_Week3B, //WEEK3B.XA
   XA_Week3C, //WEEK3C.XA
+  XA_Week4A, //WEEK4A.XA
   
   XA_Max,
 } XA_File;
@@ -35,12 +36,12 @@ typedef enum
   XA_Tutorial,
   //WEEK2A.XA
   XA_Nocturnal,
-  //WEEK3A.XA
-  XA_Amarre,
-  //WEEK3B.XA
-  XA_Palmas,
-  //WEEK3C.XA
+  //WEEK3A/B/C.XA (FTBB: Bad Bunny)
   XA_Celoso,
+  XA_Palmas,
+  XA_Amarre,
+  //WEEK4A.XA (El Chavo del 8)
+  XA_SuVecindad,
   
   XA_TrackMax,
 } XA_Track;

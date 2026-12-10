@@ -16,18 +16,18 @@ typedef struct
 	StageBack back;
 	
 	//Textures
-	Gfx_Tex tex_back0; //FTBB background
-} Back_Ftbb;
+	Gfx_Tex tex_back0; //Bad Bunny beach background
+} Back_FTBB;
 
 //Stage functions
-void Back_Ftbb_Tick(StageBack *back)
+void Back_FTBB_Tick(StageBack *back)
 {
 	(void)back; //Nothing to tick (yet)
 }
 
-void Back_Ftbb_DrawBG(StageBack *back)
+void Back_FTBB_DrawBG(StageBack *back)
 {
-	Back_Ftbb *this = (Back_Ftbb*)back;
+	Back_FTBB *this = (Back_FTBB*)back;
 	
 	//Slow parallax so the whole picture always covers the screen
 	fixed_t fx = stage.camera.x / 2;
@@ -45,27 +45,27 @@ void Back_Ftbb_DrawBG(StageBack *back)
 	Stage_DrawTex(&this->tex_back0, &bg_src, &bg_dst, stage.camera.bzoom);
 }
 
-void Back_Ftbb_Free(StageBack *back)
+void Back_FTBB_Free(StageBack *back)
 {
-	Back_Ftbb *this = (Back_Ftbb*)back;
+	Back_FTBB *this = (Back_FTBB*)back;
 	
 	//Free structure
 	Mem_Free(this);
 }
 
-StageBack *Back_Ftbb_New(void)
+StageBack *Back_FTBB_New(void)
 {
 	//Allocate background structure
-	Back_Ftbb *this = (Back_Ftbb*)Mem_Alloc(sizeof(Back_Ftbb));
+	Back_FTBB *this = (Back_FTBB*)Mem_Alloc(sizeof(Back_FTBB));
 	if (this == NULL)
 		return NULL;
 	
 	//Set background functions
-	this->back.tick = Back_Ftbb_Tick;
+	this->back.tick = Back_FTBB_Tick;
 	this->back.draw_fg = NULL;
 	this->back.draw_md = NULL;
-	this->back.draw_bg = Back_Ftbb_DrawBG;
-	this->back.free = Back_Ftbb_Free;
+	this->back.draw_bg = Back_FTBB_DrawBG;
+	this->back.free = Back_FTBB_Free;
 	
 	//Load background textures
 	IO_Data arc_back = IO_Read("\\WEEK3\\BACK.ARC;1");

@@ -73,48 +73,63 @@
 		
 		StageId_Nocturnal, 0
 	},
-	{ //StageId_Amarre
+	{ //StageId_Celoso
 		//Characters
-		{"\\CHAR\\BFBB.CHR;1",   FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\CHAR\\BFBB.CHR;1", FIXED_DEC(75,1),   FIXED_DEC(100,1)},
 		{"\\CHAR\\COCORO.CHR;1", FIXED_DEC(-105,1), FIXED_DEC(100,1)},
 		{NULL,                      FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
 		
 		//Stage background
-		Back_Ftbb_New,
+		Back_FTBB_New,
 		
 		//Song info
 		3, 1,
-		XA_Amarre, 0,
+		XA_Celoso, 0,
 		
-		StageId_Palmas, 0
+		StageId_Palmas, STAGE_LOAD_FLAG
 	},
 	{ //StageId_Palmas
 		//Characters
-		{"\\CHAR\\BFBB.CHR;1",   FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\CHAR\\BFBB.CHR;1", FIXED_DEC(75,1),   FIXED_DEC(100,1)},
 		{"\\CHAR\\COCORO.CHR;1", FIXED_DEC(-105,1), FIXED_DEC(100,1)},
 		{NULL,                      FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
 		
 		//Stage background
-		Back_Ftbb_New,
+		Back_FTBB_New,
 		
 		//Song info
 		3, 2,
 		XA_Palmas, 0,
 		
-		StageId_Celoso, 0
+		StageId_Amarre, STAGE_LOAD_FLAG
 	},
-	{ //StageId_Celoso
+	{ //StageId_Amarre
 		//Characters
-		{"\\CHAR\\BFBB.CHR;1",   FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\CHAR\\BFBB.CHR;1", FIXED_DEC(75,1),   FIXED_DEC(100,1)},
 		{"\\CHAR\\COCORO.CHR;1", FIXED_DEC(-105,1), FIXED_DEC(100,1)},
 		{NULL,                      FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
 		
 		//Stage background
-		Back_Ftbb_New,
+		Back_FTBB_New,
 		
 		//Song info
 		3, 3,
-		XA_Celoso, 0,
+		XA_Amarre, 0,
 		
-		StageId_Celoso, 0
+		StageId_Amarre, 0
+	},
+	{ //StageId_SuVecindad
+		//Characters
+		{"\\CHAR\\LUIGI.CHR;1", FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\CHAR\\CHAVO.CHR;1", FIXED_DEC(-105,1), FIXED_DEC(100,1)},
+		{NULL,                      FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
+		
+		//Stage background
+		Back_Vecindad_New,
+		
+		//Song info
+		4, 1,
+		XA_SuVecindad, 0,
+		
+		StageId_SuVecindad, 0
 	},

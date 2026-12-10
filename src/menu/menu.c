@@ -723,7 +723,8 @@ void Menu_Tick(void)
 			} menu_options[] = {
 				{NULL, StageId_Tutorial, "TUTORIAL", {"TUTORIAL", NULL, NULL}},
 				{"1", StageId_Bopeebo, "DADDY DEAREST", {"BOPEEBO", "FRESH", "DADBATTLE"}},
-				{"3", StageId_Amarre, "FEAT BAD BUNNY", {"AMARRE", "PALMAS", "CELOSO"}},
+				{"3", StageId_Celoso, "BAD BUNNY", {"CELOSO", "PALMAS", "AMARRE"}},
+				{"4", StageId_SuVecindad, "EL CHAVO", {"SU VECINDAD", NULL, NULL}},
 			};
 			
 			//Initialize page
@@ -856,9 +857,10 @@ void Menu_Tick(void)
 				{StageId_Fresh, 0xFF9271FD, "FRESH", 1},
 				{StageId_DadBattle, 0xFF9271FD, "DADBATTLE", 1},
                 {StageId_Nocturnal, 0xFF946ECB, "NOCTURNAL PROTOCOL", 8},
-				{StageId_Amarre, 0xFFD6200F, "AMARRE", 10},
-				{StageId_Palmas, 0xFFD6200F, "PALMAS", 10},
-				{StageId_Celoso, 0xFFD6200F, "CELOSO", 10},
+				{StageId_Celoso, 0xFF9C2E26, "CELOSO", 10},
+				{StageId_Palmas, 0xFF9C2E26, "PALMAS", 10},
+				{StageId_Amarre, 0xFF9C2E26, "AMARRE", 10},
+				{StageId_SuVecindad, 0xFFB7D954, "SU VECINDAD", 12},
 			};
 			
 			//Initialize page

@@ -19,12 +19,12 @@ static const XA_TrackDef xa_tracks[] = {
 	{XA_Week1A, XA_LENGTH(37400)}, //XA_Tutorial
 	//WEEK2A.XA
 	{XA_Week2A, XA_LENGTH(22226)}, //XA_Nocturnal
-	//WEEK3A.XA
-	{XA_Week3A, XA_LENGTH(17006)}, //XA_Amarre
-	//WEEK3B.XA
-	{XA_Week3B, XA_LENGTH(22407)}, //XA_Palmas
-	//WEEK3C.XA
-	{XA_Week3C, XA_LENGTH(13507)}, //XA_Celoso
+	//WEEK3A/B/C.XA (FTBB)
+	{XA_Week3A, XA_LENGTH(13328)}, //XA_Celoso
+	{XA_Week3B, XA_LENGTH(22434)}, //XA_Palmas
+	{XA_Week3C, XA_LENGTH(16573)}, //XA_Amarre
+	//WEEK4A.XA (El Chavo del 8)
+	{XA_Week4A, XA_LENGTH(16771)}, //XA_SuVecindad
 };
 
 static const char *xa_paths[] = {
@@ -34,5 +34,6 @@ static const char *xa_paths[] = {
 	"\\SONGS\\WEEK3A.MUS;1", //XA_Week3A
 	"\\SONGS\\WEEK3B.MUS;1", //XA_Week3B
 	"\\SONGS\\WEEK3C.MUS;1", //XA_Week3C
+	"\\SONGS\\WEEK4A.MUS;1", //XA_Week4A
 	NULL,
 };

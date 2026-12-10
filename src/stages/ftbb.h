@@ -9,4 +9,4 @@
 #include "psx/stage.h"
 
 //Stage functions
-StageBack *Back_Ftbb_New();
+StageBack *Back_FTBB_New();
