@@ -59,19 +59,21 @@
 				<file name = "2.1h.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
 			</dir>
 
-			<!-- Week3 assets (feat. Bad Bunny) -->
+			<!-- Week3 assets (FTBB) -->
 			<dir name = "week3">
 				<file name = "back.arc" type = "data" source = "iso/images/stages/ftbb/back.arc"/>
 				
-				<file name = "3.1e.cht" type = "data" source = "iso/data/songs/celoso/celoso.cht"/>
-				<file name = "3.1n.cht" type = "data" source = "iso/data/songs/celoso/celoso.cht"/>
-				<file name = "3.1h.cht" type = "data" source = "iso/data/songs/celoso/celoso.cht"/>
+				<file name = "3.1e.cht" type = "data" source = "iso/data/songs/amarre/amarre.cht"/>
+				<file name = "3.1n.cht" type = "data" source = "iso/data/songs/amarre/amarre.cht"/>
+				<file name = "3.1h.cht" type = "data" source = "iso/data/songs/amarre/amarre.cht"/>
+				
 				<file name = "3.2e.cht" type = "data" source = "iso/data/songs/palmas/palmas.cht"/>
 				<file name = "3.2n.cht" type = "data" source = "iso/data/songs/palmas/palmas.cht"/>
 				<file name = "3.2h.cht" type = "data" source = "iso/data/songs/palmas/palmas.cht"/>
-				<file name = "3.3e.cht" type = "data" source = "iso/data/songs/amarre/amarre.cht"/>
-				<file name = "3.3n.cht" type = "data" source = "iso/data/songs/amarre/amarre.cht"/>
-				<file name = "3.3h.cht" type = "data" source = "iso/data/songs/amarre/amarre.cht"/>
+				
+				<file name = "3.3e.cht" type = "data" source = "iso/data/songs/celoso/celoso.cht"/>
+				<file name = "3.3n.cht" type = "data" source = "iso/data/songs/celoso/celoso.cht"/>
+				<file name = "3.3h.cht" type = "data" source = "iso/data/songs/celoso/celoso.cht"/>
 			</dir>
 
 			<!-- Week4 assets (El Chavo del 8) -->
@@ -106,18 +108,28 @@
 				<!-- Guardian assets -->
 				<file name = "guardian.chr" type = "data" source = "iso/data/characters/guardian.chr"/>
 				<file name = "guardian.arc" type = "data" source = "iso/images/characters/guardian/main.arc"/>
+				<!-- BFBB assets -->
+				<file name = "bfbb.chr" type = "data" source = "iso/data/characters/bfbb.chr"/>
+				<file name = "bfbb.arc" type = "data" source = "iso/images/characters/bfbb/main.arc"/>
 
 				<!-- Cocoro assets -->
 				<file name = "cocoro.chr" type = "data" source = "iso/data/characters/cocoro.chr"/>
 				<file name = "cocoro.arc" type = "data" source = "iso/images/characters/cocoro/main.arc"/>
 
-				<!-- BF (FTBB) assets -->
-				<file name = "bfbb.chr" type = "data" source = "iso/data/characters/bfbb.chr"/>
-				<file name = "bfbb.arc" type = "data" source = "iso/images/characters/bfbb/main.arc"/>
-
 				<!-- Chavo assets -->
 				<file name = "chavo.chr" type = "data" source = "iso/data/characters/chavo.chr"/>
 				<file name = "chavo.arc" type = "data" source = "iso/images/characters/chavo/main.arc"/>
+				<file name = "chavo2.chr" type = "data" source = "iso/data/characters/chavo2.chr"/>
+				<file name = "chavo2.arc" type = "data" source = "iso/images/characters/chavo2/main.arc"/>
+
+				<!-- Chavo Toma, BF Asustado, Quico and GF (El Chavo del 8) -->
+				<file name = "toma.chr" type = "data" source = "iso/data/characters/toma.chr"/>
+				<file name = "toma.arc" type = "data" source = "iso/images/characters/toma/main.arc"/>
+				<file name = "asustado.chr" type = "data" source = "iso/data/characters/asustado.chr"/>
+				<file name = "asustado.arc" type = "data" source = "iso/images/characters/asustado/main.arc"/>
+				<file name = "quico.chr" type = "data" source = "iso/data/characters/quico.chr"/>
+				<file name = "quico.arc" type = "data" source = "iso/images/characters/quico/main.arc"/>
+				<file name = "gfchavo.chr" type = "data" source = "iso/data/characters/gfchavo.chr"/>
 
 				<!-- BF Luigi assets -->
 				<file name = "luigi.chr" type = "data" source = "iso/data/characters/luigi.chr"/>
